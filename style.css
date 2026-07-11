@@ -1,0 +1,452 @@
+/* RESET E VARIÁVEIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #FDFBF7; /* Creme muito suave */
+    --text-main: #3D3935; /* Cinza quente escuro */
+    --text-secondary: #6B655F; /* Cinza médio */
+    --accent-color: #D6C5B3; /* Tom areia/bege */
+    --spotify-color: #2b2b2b; /* Botão escuro para não ser chamativo */
+    --spotify-hover: #1DB954; /* Verde spotify sutil no hover */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-text: 'Lato', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px; /* Cantos levemente arredondados */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Sombra bem suave */
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.hero-content {
+    margin-bottom: 3rem;
+    animation: fadeInDown 1.5s ease-out forwards;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.hero .subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    font-family: var(--font-heading);
+}
+
+.hero-image {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s 0.5s ease-out forwards;
+}
+
+.hero-image img {
+    border-radius: 12px;
+}
+
+/* Scroll Down Indicator */
+.scroll-down {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s ease-out forwards;
+}
+
+.scroll-down p {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: rotate(45deg);
+    margin: 0 auto;
+    animation: bounce 2s infinite;
+}
+
+/* =========================================
+   MUSIC SECTION
+   ========================================= */
+.music-section {
+    padding: 6rem 2rem;
+    background-color: #F5F2EA; /* Fundo um pouco mais escuro para destaque suave */
+    display: flex;
+    justify-content: center;
+}
+
+.music-card {
+    max-width: 600px;
+    text-align: center;
+}
+
+.music-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.music-card p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+}
+
+.btn-spotify {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--spotify-color);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-spotify:hover {
+    background-color: var(--spotify-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(29, 185, 84, 0.3);
+}
+
+/* =========================================
+   DECLARATIONS SECTION
+   ========================================= */
+.declarations {
+    padding: 8rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+.declaration-item {
+    max-width: 500px;
+}
+
+.declaration-item.right-align {
+    align-self: flex-end;
+    text-align: right;
+}
+
+.quote {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text-main);
+    line-height: 1.8;
+    position: relative;
+}
+
+.quote::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--accent-color);
+}
+
+.declaration-item.right-align .quote::before {
+    left: auto;
+    right: 0;
+}
+
+.image-showcase {
+    max-width: 600px;
+    align-self: center;
+    position: relative;
+}
+
+/* =========================================
+   FINAL GALLERY & COUNTDOWN
+   ========================================= */
+.final-gallery {
+    padding: 4rem 2rem 8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+}
+
+.gallery-image-wrapper {
+    max-width: 700px;
+    width: 100%;
+}
+
+.final-words {
+    max-width: 600px;
+    text-align: center;
+}
+
+.final-words h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.final-words p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--text-main) !important;
+    margin-top: 2rem;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #3D3935;
+    color: #FDFBF7;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   ANIMATIONS & SCROLL EFFECTS
+   ========================================= */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); }
+    40% { transform: translateY(-10px) rotate(45deg); }
+    60% { transform: translateY(-5px) rotate(45deg); }
+}
+
+/* Classes para o JS (Intersection Observer) */
+.hidden-element {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.show-element {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   PLAYLIST & COUNTDOWN
+   ========================================= */
+.playlist-section {
+    padding: 6rem 2rem;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+}
+
+.playlist-container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+.playlist-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    font-style: italic;
+    color: var(--text-main);
+}
+
+.playlist-list {
+    list-style: none;
+    text-align: left;
+    margin: 0 auto 4rem auto;
+    max-width: 600px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.playlist-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.playlist-list li:last-child {
+    border-bottom: none;
+}
+
+.song-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.artist-name {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.playlist-message {
+    margin-bottom: 4rem;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: var(--text-main);
+    padding: 2rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 12px;
+    background-color: #FDFBF7;
+}
+
+.countdown-container h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    font-style: italic;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 90px;
+    box-shadow: 0 8px 20px rgba(214, 197, 179, 0.4);
+}
+
+.time-box span:first-child {
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.time-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 768px) {
+    .declarations {
+        gap: 4rem;
+        padding: 4rem 1.5rem;
+    }
+    
+    .declaration-item.right-align {
+        align-self: flex-start;
+        text-align: left;
+    }
+    
+    .declaration-item.right-align .quote::before {
+        left: 0;
+        right: auto;
+    }
+    
+    .quote {
+        font-size: 1.25rem;
+    }
+    
+    .music-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .countdown {
+        gap: 0.5rem;
+    }
+
+    .time-box {
+        padding: 1rem;
+        min-width: 70px;
+    }
+
+    .time-box span:first-child {
+        font-size: 1.8rem;
+    }
+}
